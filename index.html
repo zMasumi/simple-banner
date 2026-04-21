@@ -1,0 +1,59 @@
+<div id="banner" style="background-color: #fef9c3; border: 3px solid #000; padding: 20px; margin-bottom: 20px; font-family: sans-serif;">
+    <h1 id="greeting">Hi there! I'm Kevin.</h1>
+    <ul id="bucket-list">
+        <li>Travel to other countries</li>
+        <li>Build my own Gaming PC</li>
+        <li>Build a custom mechanical keyboard</li>
+    </ul>
+</div>
+
+<div style="margin-bottom: 10px;">
+    <label for="new-item">Add New:</label>
+    <input type="text" id="new-item" placeholder="Enter a new goal...">
+</div>
+
+<div style="display: flex; gap: 10px;">
+    <button onclick="addItem()" style="padding: 10px; cursor: pointer;">Add new item on the list</button>
+    <button onclick="changeFont()" style="padding: 10px; cursor: pointer;">Change font family</button>
+    <button onclick="makeBold()" style="padding: 10px; cursor: pointer;">Make items bold</button>
+</div>
+
+<script>
+    // Function to add a new item from the input field to the list
+    function addItem() {
+        const input = document.getElementById('new-item');
+        const list = document.getElementById('bucket-list');
+        
+        // Only add if the input isn't empty
+        if (input.value.trim() !== "") {
+            const newLi = document.createElement('li');
+            newLi.textContent = input.value;
+            list.appendChild(newLi);
+            input.value = ""; // Clear the input after adding
+        } else {
+            alert("Please type something first!");
+        }
+    }
+
+    // Function to toggle the font family of the list items
+    function changeFont() {
+        const listItems = document.querySelectorAll('#bucket-list li');
+        listItems.forEach(item => {
+            // Switches between Serif and Cursive for a visible change
+            if (item.style.fontFamily === "cursive") {
+                item.style.fontFamily = "serif";
+            } else {
+                item.style.fontFamily = "cursive";
+            }
+        });
+    }
+
+    // Function to make all list items bold
+    function makeBold() {
+        const listItems = document.querySelectorAll('#bucket-list li');
+        listItems.forEach(item => {
+            // Toggles bold weight
+            item.style.fontWeight = (item.style.fontWeight === "bold") ? "normal" : "bold";
+        });
+    }
+</script>
